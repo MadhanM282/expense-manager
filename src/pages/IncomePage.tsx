@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { logRecurringIncome } from '../db/repo'
 import type { Income, RecurringIncome } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -65,7 +65,7 @@ export function IncomePage() {
               <button
                 className="mt-2 text-xs text-[var(--danger)]"
                 onClick={() => {
-                  if (confirm('Delete this income?')) void db.incomes.delete(income.id)
+                  if (confirm('Delete this income?')) void softDelete('incomes', income.id)
                 }}
               >
                 Delete

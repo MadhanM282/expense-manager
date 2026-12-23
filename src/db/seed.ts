@@ -1,7 +1,7 @@
 import { addDays, addMonths, monthKey, startOfMonth, todayISO } from '../lib/dates'
 import { uid } from '../lib/id'
 import { emergencyTarget } from '../lib/summary'
-import { db, ensureSettings } from './database'
+import { db, ensureSettings, tombstoneLiveRecords } from './database'
 import type { Expense, Income, PaymentMethod } from './types'
 
 function isoDaysAgo(today: string, days: number): string {
@@ -13,6 +13,7 @@ export async function loadDemoData(): Promise<void> {
   const month = monthKey(today)
   const prevMonthStart = startOfMonth(addMonths(`${month}-01`, -1))
   const settings = await ensureSettings()
+  await tombstoneLiveRecords()
 
   await db.transaction(
     'rw',
@@ -34,23 +35,6 @@ export async function loadDemoData(): Promise<void> {
       db.dismissedAlerts,
     ],
     async () => {
-      await Promise.all([
-        db.tags.clear(),
-        db.incomes.clear(),
-        db.recurringIncomes.clear(),
-        db.expenses.clear(),
-        db.bills.clear(),
-        db.cards.clear(),
-        db.cardPayments.clear(),
-        db.goals.clear(),
-        db.contributions.clear(),
-        db.budgets.clear(),
-        db.loans.clear(),
-        db.loanPayments.clear(),
-        db.assets.clear(),
-        db.dismissedAlerts.clear(),
-      ])
-
       const hdfc = uid()
       const icici = uid()
       const emergencyId = uid()

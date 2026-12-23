@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { db, ensureSettings } from '../db/database'
+import { db, ensureSettings, isLive } from '../db/database'
 import { DEFAULT_SETTINGS, type Settings } from '../db/types'
 import { buildAlerts } from '../lib/alerts'
 import { monthKey, todayISO } from '../lib/dates'
@@ -34,40 +34,40 @@ interface FinanceContextValue {
 }
 
 function useTags() {
-  return useLiveQuery(() => db.tags.toArray(), [])
+  return useLiveQuery(() => db.tags.filter(isLive).toArray(), [])
 }
 function useIncomes() {
-  return useLiveQuery(() => db.incomes.orderBy('date').reverse().toArray(), [])
+  return useLiveQuery(async () => (await db.incomes.orderBy('date').reverse().toArray()).filter(isLive), [])
 }
 function useRecurring() {
-  return useLiveQuery(() => db.recurringIncomes.toArray(), [])
+  return useLiveQuery(() => db.recurringIncomes.filter(isLive).toArray(), [])
 }
 function useExpenses() {
-  return useLiveQuery(() => db.expenses.orderBy('date').reverse().toArray(), [])
+  return useLiveQuery(async () => (await db.expenses.orderBy('date').reverse().toArray()).filter(isLive), [])
 }
 function useBills() {
-  return useLiveQuery(() => db.bills.toArray(), [])
+  return useLiveQuery(() => db.bills.filter(isLive).toArray(), [])
 }
 function useCards() {
-  return useLiveQuery(() => db.cards.toArray(), [])
+  return useLiveQuery(() => db.cards.filter(isLive).toArray(), [])
 }
 function useCardPayments() {
-  return useLiveQuery(() => db.cardPayments.toArray(), [])
+  return useLiveQuery(() => db.cardPayments.filter(isLive).toArray(), [])
 }
 function useGoals() {
-  return useLiveQuery(() => db.goals.toArray(), [])
+  return useLiveQuery(() => db.goals.filter(isLive).toArray(), [])
 }
 function useContributions() {
-  return useLiveQuery(() => db.contributions.toArray(), [])
+  return useLiveQuery(() => db.contributions.filter(isLive).toArray(), [])
 }
 function useBudgets() {
-  return useLiveQuery(() => db.budgets.toArray(), [])
+  return useLiveQuery(() => db.budgets.filter(isLive).toArray(), [])
 }
 function useLoans() {
-  return useLiveQuery(() => db.loans.toArray(), [])
+  return useLiveQuery(() => db.loans.filter(isLive).toArray(), [])
 }
 function useAssets() {
-  return useLiveQuery(() => db.assets.toArray(), [])
+  return useLiveQuery(() => db.assets.filter(isLive).toArray(), [])
 }
 
 const FinanceContext = createContext<FinanceContextValue | null>(null)
@@ -88,7 +88,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
   const budgets = useBudgets()
   const loans = useLoans()
   const assets = useAssets()
-  const dismissedRows = useLiveQuery(() => db.dismissedAlerts.toArray(), [])
+  const dismissedRows = useLiveQuery(() => db.dismissedAlerts.filter(isLive).toArray(), [])
 
   useEffect(() => {
     void ensureSettings().then(() => setBooted(true))

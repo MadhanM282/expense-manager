@@ -59,7 +59,8 @@ export async function deleteExpense(id: string): Promise<void> {
   if (previous.paymentMethod === 'credit') {
     await adjustCardBalance(previous.cardId, -previous.amount)
   }
-  await db.expenses.delete(id)
+  const now = new Date().toISOString()
+  await db.expenses.update(id, { deletedAt: now, updatedAt: now })
 }
 
 export async function saveIncome(input: Omit<Income, 'id' | 'createdAt'> & { id?: string }): Promise<void> {

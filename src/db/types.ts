@@ -15,7 +15,12 @@ export type AlertKind =
   | 'low_emergency_fund'
   | 'loan_due'
 
-export interface Settings {
+export interface SyncFields {
+  updatedAt?: string
+  deletedAt?: string | null
+}
+
+export interface Settings extends SyncFields {
   id: 'app'
   name: string
   currency: string
@@ -30,13 +35,13 @@ export interface Settings {
   demoLoaded: boolean
 }
 
-export interface Tag {
+export interface Tag extends SyncFields {
   id: string
   name: string
   color: string
 }
 
-export interface Income {
+export interface Income extends SyncFields {
   id: string
   amount: number
   date: string
@@ -48,7 +53,7 @@ export interface Income {
   createdAt: string
 }
 
-export interface RecurringIncome {
+export interface RecurringIncome extends SyncFields {
   id: string
   amount: number
   category: string
@@ -59,7 +64,7 @@ export interface RecurringIncome {
   active: boolean
 }
 
-export interface Expense {
+export interface Expense extends SyncFields {
   id: string
   amount: number
   date: string
@@ -74,7 +79,7 @@ export interface Expense {
   createdAt: string
 }
 
-export interface Bill {
+export interface Bill extends SyncFields {
   id: string
   name: string
   amount: number
@@ -89,7 +94,7 @@ export interface Bill {
   lastPaidDate?: string
 }
 
-export interface CreditCard {
+export interface CreditCard extends SyncFields {
   id: string
   name: string
   last4: string
@@ -102,7 +107,7 @@ export interface CreditCard {
   notes: string
 }
 
-export interface CardPayment {
+export interface CardPayment extends SyncFields {
   id: string
   cardId: string
   amount: number
@@ -110,7 +115,7 @@ export interface CardPayment {
   notes: string
 }
 
-export interface SavingsGoal {
+export interface SavingsGoal extends SyncFields {
   id: string
   name: string
   kind: GoalKind
@@ -120,7 +125,7 @@ export interface SavingsGoal {
   notes: string
 }
 
-export interface Contribution {
+export interface Contribution extends SyncFields {
   id: string
   goalId: string
   amount: number
@@ -128,14 +133,14 @@ export interface Contribution {
   notes: string
 }
 
-export interface Budget {
+export interface Budget extends SyncFields {
   id: string
   category: string
   month: string
   amount: number
 }
 
-export interface Loan {
+export interface Loan extends SyncFields {
   id: string
   name: string
   lender: string
@@ -149,7 +154,7 @@ export interface Loan {
   notes: string
 }
 
-export interface LoanPayment {
+export interface LoanPayment extends SyncFields {
   id: string
   loanId: string
   amount: number
@@ -157,7 +162,7 @@ export interface LoanPayment {
   notes: string
 }
 
-export interface Asset {
+export interface Asset extends SyncFields {
   id: string
   name: string
   type: string
@@ -165,7 +170,7 @@ export interface Asset {
   notes: string
 }
 
-export interface DismissedAlert {
+export interface DismissedAlert extends SyncFields {
   id: string
 }
 

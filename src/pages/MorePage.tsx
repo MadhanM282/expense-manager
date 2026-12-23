@@ -11,6 +11,7 @@ const links = [
   ['/net-worth', 'Net worth'],
   ['/alerts', 'Alerts'],
   ['/settings', 'Settings'],
+  ['/account', 'Account & sync'],
 ]
 
 export function MorePage() {

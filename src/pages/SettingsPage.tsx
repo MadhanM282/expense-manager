@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { clearAllData, db, exportBackup, importBackup, type BackupPayload } from '../db/database'
+import { clearAllData, db, exportBackup, importBackup, softDelete, type BackupPayload } from '../db/database'
 import { loadDemoData } from '../db/seed'
 import type { ThemePreference } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -9,6 +9,7 @@ import { hashPin, isValidPin, randomSalt } from '../lib/pin'
 import { requestNotificationPermission } from '../lib/notifications'
 import { saveExpense } from '../db/repo'
 import { uid } from '../lib/id'
+import { Link } from 'react-router-dom'
 import { Button, Card, Field, Input, PageHeader, Select } from '../components/ui'
 
 export function SettingsPage() {
@@ -57,6 +58,15 @@ export function SettingsPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="Settings" subtitle="Currency, theme, lock, backup, and demo data." />
+      <Card className="space-y-2">
+        <h2 className="font-semibold">Account and sync</h2>
+        <p className="text-sm text-[var(--muted)]">Sign in to keep this ledger on your phone and laptop. PIN lock stays optional.</p>
+        <Link to="/account">
+          <Button className="w-full" variant="secondary">
+            Open account
+          </Button>
+        </Link>
+      </Card>
       <Card className="space-y-3">
         <Field label="Name">
           <Input value={name} onChange={(event) => setName(event.target.value)} />
@@ -108,7 +118,7 @@ export function SettingsPage() {
         <h2 className="font-semibold">Tags</h2>
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <button key={tag.id} className="rounded-full bg-[var(--bg-soft)] px-3 py-1 text-sm" onClick={() => void db.tags.delete(tag.id)}>
+            <button key={tag.id} className="rounded-full bg-[var(--bg-soft)] px-3 py-1 text-sm" onClick={() => void softDelete('tags', tag.id)}>
               {tag.name} ×
             </button>
           ))}

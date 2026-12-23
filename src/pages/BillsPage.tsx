@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { payBill } from '../db/repo'
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS, type Bill, type PaymentMethod } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -45,7 +45,7 @@ export function BillsPage() {
                   <Button
                     variant="ghost"
                     onClick={() => {
-                      if (confirm('Delete this bill?')) void db.bills.delete(bill.id)
+                      if (confirm('Delete this bill?')) void softDelete('bills', bill.id)
                     }}
                   >
                     Delete

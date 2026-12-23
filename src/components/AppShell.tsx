@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { useFinance } from '../context/FinanceContext'
+import { CloudNotice } from './CloudNotice'
 import { ExpenseForm } from './ExpenseForm'
 import { InstallPrompt } from './InstallPrompt'
 import { Sheet } from './ui'
@@ -39,6 +40,7 @@ const desktop = [
   { to: '/net-worth', label: 'Net worth', icon: PiggyBank },
   { to: '/alerts', label: 'Alerts', icon: Bell },
   { to: '/settings', label: 'Settings', icon: Settings },
+  { to: '/account', label: 'Account', icon: Settings },
 ]
 
 export function AppShell() {
@@ -89,6 +91,7 @@ export function AppShell() {
           </NavLink>
         </div>
         <InstallPrompt />
+        <CloudNotice />
         <main className="mx-auto w-full max-w-5xl px-4 pb-40 pt-2 lg:pb-10">
           <Outlet />
         </main>

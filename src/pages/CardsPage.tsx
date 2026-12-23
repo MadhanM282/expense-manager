@@ -1,5 +1,5 @@
 import {  useMemo, useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { payCard } from '../db/repo'
 import type { CreditCard } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -67,7 +67,7 @@ export function CardsPage() {
                 <Button
                   variant="ghost"
                   onClick={() => {
-                    if (confirm('Delete this card?')) void db.cards.delete(card.id)
+                    if (confirm('Delete this card?')) void softDelete('cards', card.id)
                   }}
                 >
                   Delete

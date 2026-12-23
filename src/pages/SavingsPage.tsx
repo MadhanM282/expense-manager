@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { contributeToGoal } from '../db/repo'
 import type { SavingsGoal } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -80,7 +80,7 @@ export function SavingsPage() {
               </div>
               <div className="mt-3 flex gap-2">
                 <Button onClick={() => setFunding(goal)}>Contribute</Button>
-                <Button variant="ghost" onClick={() => void db.goals.delete(goal.id)}>
+                <Button variant="ghost" onClick={() => void softDelete('goals', goal.id)}>
                   Delete
                 </Button>
               </div>

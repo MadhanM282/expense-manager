@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { payLoan } from '../db/repo'
 import type { Loan } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
@@ -35,7 +35,7 @@ export function LoansPage() {
                 </div>
                 <div className="mt-3 flex gap-2">
                   <Button onClick={() => void payLoan(loan, today)}>Pay EMI</Button>
-                  <Button variant="ghost" onClick={() => void db.loans.delete(loan.id)}>
+                  <Button variant="ghost" onClick={() => void softDelete('loans', loan.id)}>
                     Delete
                   </Button>
                 </div>

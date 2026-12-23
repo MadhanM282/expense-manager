@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { EXPENSE_CATEGORIES } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
 import { budgetProgress, sumByCategory } from '../lib/budgets'
@@ -47,7 +47,7 @@ export function BudgetsPage() {
                       ? 'Approaching the limit'
                       : `${formatMoney(progress.remaining, settings.currency)} left`}
                 </p>
-                <button className="mt-2 text-xs text-[var(--danger)]" onClick={() => void db.budgets.delete(budget.id)}>
+                <button className="mt-2 text-xs text-[var(--danger)]" onClick={() => void softDelete('budgets', budget.id)}>
                   Remove
                 </button>
               </Card>

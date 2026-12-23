@@ -1,5 +1,5 @@
 import {  useState , type FormEvent } from 'react'
-import { db } from '../db/database'
+import { db, softDelete } from '../db/database'
 import { ASSET_TYPES } from '../db/types'
 import { useFinance } from '../context/FinanceContext'
 import { uid } from '../lib/id'
@@ -41,7 +41,7 @@ export function NetWorthPage() {
             </div>
             <div className="shrink-0 text-right">
               <p className="tabular">{formatMoney(asset.value, settings.currency)}</p>
-              <button className="text-xs text-[var(--danger)]" onClick={() => void db.assets.delete(asset.id)}>
+              <button className="text-xs text-[var(--danger)]" onClick={() => void softDelete('assets', asset.id)}>
                 Delete
               </button>
             </div>
